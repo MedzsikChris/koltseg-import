@@ -37,7 +37,7 @@ jobs:
       - name: Check the running API
         run: curl --fail --silent --show-error http://127.0.0.1:8000/healthz | jq -e '.status == "ok"'
 
-              - name: Install Trivy
+      - name: Install Trivy
         run: |
           archive="$RUNNER_TEMP/trivy_0.77.0_Linux-64bit.tar.gz"
           curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz" -o "$archive"
