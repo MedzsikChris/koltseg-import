@@ -91,7 +91,7 @@ jobs:
         if: failure()
         run: docker compose logs --no-color
 
-          publish:
+  publish:
     needs: checks
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
