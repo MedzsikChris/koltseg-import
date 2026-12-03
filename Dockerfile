@@ -1,5 +1,10 @@
 FROM python:3.12.16-slim-bookworm
 
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
+        libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
