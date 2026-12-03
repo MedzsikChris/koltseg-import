@@ -1,0 +1,29 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: koltseg-staging
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./deploy/staging
+  prune: false
+  wait: true
+  timeout: 3m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: koltseg-prod
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./deploy/prod
+  prune: false
+  wait: true
+  timeout: 3m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
