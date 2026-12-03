@@ -68,7 +68,7 @@ jobs:
           name: security-reports
           path: reports/
 
-                - name: Save tested release image
+      - name: Save tested release image
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
