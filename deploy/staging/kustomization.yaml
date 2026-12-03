@@ -7,4 +7,4 @@ resources:
 images:
   - name: koltseg-import-api
     newName: ghcr.io/medzsikchris/koltseg-import
-    digest: "sha256:d14b4e8878014a85c0d89f76177a494689d3c6a0f503470e9b395aed6bc6b822"
+    digest: "sha256:04a0805d5b1654e0ed408e7fb2f2498fe918d1062af92818e1650b49dba37748"
