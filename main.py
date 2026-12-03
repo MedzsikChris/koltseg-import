@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import Body, FastAPI, HTTPException
+from fastapi import Path as ApiPath
 
 from csv_import import parse_expenses
 from db import init_db, save_import, get_summary
@@ -38,7 +39,7 @@ def create_app(db_path: Path) -> FastAPI:
         return {"id": import_id, "row_count": len(expenses)}
 
     @app.get("/imports/{import_id}/summary")
-    def import_summary(import_id: int):
+    def import_summary(import_id: Annotated[int, ApiPath(ge=1, le=2**63 - 1)]):
         totals = get_summary(db_path, import_id)
         if not totals:
             raise HTTPException(404, "Az import nem található")

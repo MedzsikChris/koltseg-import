@@ -56,3 +56,9 @@ def test_import_summary_survives_app_restart(tmp_path):
         "id": import_id,
         "totals_huf": {"élelmiszer": 2000, "közlekedés": 450},
     }
+
+def test_summary_rejects_out_of_range_id(tmp_path):
+    with TestClient(create_app(tmp_path / "test.db")) as client:
+        response = client.get(f"/imports/{2**63}/summary")
+
+    assert response.status_code == 422
