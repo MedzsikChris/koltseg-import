@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.txt
+!main.py
+!db.py
+!csv_import.py
