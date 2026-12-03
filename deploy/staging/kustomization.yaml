@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: koltseg-staging
+resources:
+  - namespace.yaml
+  - ../base
+images:
+  - name: koltseg-import-api
+    newName: ghcr.io/medzsikchris/koltseg-import
+    digest: "sha256:d14b4e8878014a85c0d89f76177a494689d3c6a0f503470e9b395aed6bc6b822"
