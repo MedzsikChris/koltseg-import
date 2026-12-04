@@ -24,6 +24,23 @@ services:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
 
+  grafana:
+    image: grafana/grafana:13.3.2
+    profiles: [monitoring]
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./monitoring/grafana/datasource.yaml:/etc/grafana/provisioning/datasources/prometheus.yaml:ro
+      - ./monitoring/grafana/provider.yaml:/etc/grafana/provisioning/dashboards/koltseg-import.yaml:ro
+      - ./monitoring/grafana/dashboard.json:/etc/grafana/dashboards/koltseg-import.json:ro
+
 volumes:
   expenses-data:
   prometheus-data:
