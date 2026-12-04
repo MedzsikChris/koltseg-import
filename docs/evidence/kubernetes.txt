@@ -1,0 +1,13 @@
+﻿=== Adatbáziskötetek ===
+NAMESPACE         NAME            STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+koltseg-prod      expenses-data   Bound    pvc-79621ef1-6e4c-41eb-b9c2-687b651bb97c   1Gi        RWO            standard       <unset>                 24h
+koltseg-staging   expenses-data   Bound    pvc-6e54623c-12dd-49c9-a820-fd17b8f014f4   1Gi        RWO            standard       <unset>                 24h
+=== Flux állapot ===
+NAME              AGE   READY   STATUS
+flux-system       23h   True    Applied revision: main@sha1:43cb4bbc26d822df1cb989796afb8dabb74ddfad
+koltseg-prod      23h   True    Applied revision: main@sha1:43cb4bbc26d822df1cb989796afb8dabb74ddfad
+koltseg-staging   23h   True    Applied revision: main@sha1:43cb4bbc26d822df1cb989796afb8dabb74ddfad
+=== Telepített image-ek ===
+NAMESPACE         READY   IMAGE
+koltseg-prod      1       ghcr.io/medzsikchris/koltseg-import@sha256:d14b4e8878014a85c0d89f76177a494689d3c6a0f503470e9b395aed6bc6b822
+koltseg-staging   1       ghcr.io/medzsikchris/koltseg-import@sha256:cfd7ce9d32e0e3639c09349dcf9d48a7a26a0e0c31ef82eb6c5eeb2b5a1d6677

@@ -1,0 +1,57 @@
+﻿Helyreállítási próba – 2026-12-04 21:40:31 +01:00
+Külön Compose-projekt: koltseg-restore-20261204-214023366
+Verified SQLite copy: /data/expenses-20261204-214023366.db
+#1 [internal] load local bake definitions
+#1 reading from stdin 599B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 753B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 107B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 123B done
+#6 DONE 0.0s
+
+#7 [3/6] WORKDIR /app
+#7 CACHED
+
+#8 [5/6] RUN python -m pip install --no-cache-dir --no-deps -r requirements.txt     && python -m pip check     && mkdir -p /data     && touch /data/.keep     && chown -R 10001:10001 /data
+#8 CACHED
+
+#9 [2/6] RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade         libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [4/6] COPY requirements.txt .
+#10 CACHED
+
+#11 [6/6] COPY main.py db.py csv_import.py ./
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 writing image sha256:9d64746b66fdba384ef26ac4905f9ecdfbbe8b04d9e4fe5dbad678f6afb87e72 done
+#12 naming to docker.io/library/koltseg-restore-20261204-214023366-api done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+Verified SQLite copy: /data/expenses.db
+NAME                                       IMAGE                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+koltseg-restore-20261204-214023366-api-1   koltseg-restore-20261204-214023366-api   "python -m uvicorn mÔÇŽ"   api       6 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8004->8000/tcp
+{
+    "id":  24,
+    "totals_huf":  {
+                       "recovery-proof":  2400
+                   }
+}

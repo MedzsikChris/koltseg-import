@@ -1,0 +1,10 @@
+﻿{"event": "csv_import", "status": 422, "duration_ms": 1.39}
+{"event": "csv_import", "status": 201, "duration_ms": 4.42}
+{"event": "csv_import", "status": 422, "duration_ms": 1.07}
+{"event": "csv_import", "status": 201, "duration_ms": 4.59}
+{"event": "csv_import", "status": 422, "duration_ms": 1.15}
+{"event": "csv_import", "status": 201, "duration_ms": 5.39}
+{"event": "csv_import", "status": 422, "duration_ms": 1.17}
+{"event": "csv_import", "status": 201, "duration_ms": 4.8}
+{"event": "csv_import", "status": 422, "duration_ms": 2.02}
+{"event": "csv_import", "status": 201, "duration_ms": 4.87}

@@ -1,0 +1,9 @@
+﻿A friss klón commitja: 43cb4bb
+NAMES                            STATUS                       PORTS
+koltseg-clean-1204202408-api-1   Up About an hour (healthy)   127.0.0.1:8003->8000/tcp
+{
+    "id":  1,
+    "totals_huf":  {
+                       "food":  2000
+                   }
+}
